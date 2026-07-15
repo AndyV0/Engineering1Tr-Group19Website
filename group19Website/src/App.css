@@ -182,3 +182,12 @@
     border-right-color: var(--border);
   }
 }
+
+  .numbersButt {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 5px; 
+
+    max-width: 500px; 
+    margin: 0 auto; 
+}
