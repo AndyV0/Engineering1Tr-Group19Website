@@ -41,76 +41,118 @@ function App() {
 
   // --- Main thing ---
   return (
-    <>
+    <div style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       {/* Invisible Canvas Overlay*/}
-        <div 
-          ref={sceneRef} 
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            width: '100vw',
-            height: '100vh',
-            pointerEvents: 'none', 
-            zIndex: 9999
-          }}
-        />
+      <div 
+        ref={sceneRef} 
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          pointerEvents: 'none', 
+          zIndex: 9999
+        }}
+      />
+      <button
+        type="button"
+        className="counter"
+        style={{ 
+          padding: "4px 8px", 
+          fontSize: "12px", 
+          position: 'relative', 
+          zIndex: 10000 
+        }}
+        onClick={() => {
+          setCount((count) => count + 1);
+          spawnBall();
+        }}
+      >
+        Count is {count}
+      </button>
 
-      <section id="center">
-        <div className="hero">
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => {
-            setCount((count) => count + 1);
-            spawnBall();
-          }}
-        >
-          Count is {count}
-        </button>
-      </section>
-      <div className="ticks"></div>
-      <div className="ticks"></div>
       <section id="spacer"></section>
 
       {/* Calculator Section */}
-    <section id="calc">
-    <h1>Calculator</h1>
-    </section>
-    <div 
-      className="calc-display" 
-      style={{ fontSize: "2rem", minHeight: "3rem", backgroundColor: "#eee", padding: "10px", marginBottom: "10px" }}
-    >
-        {!isNaN(number1) ? number1 : ""} 
-        {" " + operator + " "} 
-        {!isNaN(number2) ? number2 : ""}
-        {!isNaN(result) ? " = " + result : ""}
-      </div>
+      <div 
+        className="calculator-wrapper" 
+        style={{ 
+          width: '320px', 
+          margin: '40px auto 0 auto', 
+          display: 'flex', 
+          flexDirection: 'column', 
+          alignItems: 'center',
+          justifyContent: 'center' 
+        }}
+      >
+        <section id="calc">
+          <h1>Calculator</h1>
+        </section>
+        <div 
+          className="calc-display" 
+          style={{ 
+            fontSize: "3rem", 
+            minHeight: "3rem", 
+            backgroundColor: "#eee", 
+            color: "#111",
+            padding: "10px", 
+            width: "280px", 
+            textAlign: "center",
+            marginBottom: "10px" 
+          }}
+        >
+          {!isNaN(number1) ? number1 : ""} 
+          {" " + operator + " "} 
+          {!isNaN(number2) ? number2 : ""}
+          {!isNaN(result) ? " = " + result : ""}
+        </div>
 
-    <div className = "numbersButt"> 
-      <button onClick={() => firstNumb(7)}>7</button>
-      <button onClick={() => firstNumb(8)}>8</button>
-      <button onClick={() => firstNumb(9)}>9</button>
-      
-      <button onClick={() => firstNumb(4)}>4</button>
-      <button onClick={() => firstNumb(5)}>5</button>
-      <button onClick={() => firstNumb(6)}>6</button>
-      
-      <button onClick={() => firstNumb(1)}>1</button>
-      <button onClick={() => firstNumb(2)}>2</button>
-      <button onClick={() => firstNumb(3)}>3</button>
-      </div>
-    
-    <button onClick={()=> {operate(operator)}}>=</button>
+        <div 
+          className="numbersButt"
+          style={{ 
+            display: "grid", 
+            gridTemplateColumns: "repeat(3, 1fr)", 
+            gap: "8px",
+            width: "280px"
+          }}
+        > 
+          <button style={{ fontSize: "2rem", padding: "20px" }} onClick={() => firstNumb(7)}>7</button>
+          <button style={{ fontSize: "2rem", padding: "20px" }} onClick={() => firstNumb(8)}>8</button>
+          <button style={{ fontSize: "2rem", padding: "20px" }} onClick={() => firstNumb(9)}>9</button>
+          
+          <button style={{ fontSize: "2rem", padding: "20px" }} onClick={() => firstNumb(4)}>4</button>
+          <button style={{ fontSize: "2rem", padding: "20px" }} onClick={() => firstNumb(5)}>5</button>
+          <button style={{ fontSize: "2rem", padding: "20px" }} onClick={() => firstNumb(6)}>6</button>
+          
+          <button style={{ fontSize: "2rem", padding: "20px" }} onClick={() => firstNumb(1)}>1</button>
+          <button style={{ fontSize: "2rem", padding: "20px" }} onClick={() => firstNumb(2)}>2</button>
+          <button style={{ fontSize: "2rem", padding: "20px" }} onClick={() => firstNumb(3)}>3</button>
+        </div>
 
-    <div className = "operatorbuttons">
-    <button onClick={() => setOperator("+")}>+</button>
-    <button onClick={() => setOperator("x")}>x</button>
-    <button onClick={() => setOperator("/")}>/</button>
+        <div 
+          className="operatorbuttons"
+          style={{ 
+            display: "grid", 
+            gridTemplateColumns: "repeat(3, 1fr)", 
+            gap: "8px",
+            width: "280px",
+            marginTop: "8px"
+          }}
+        >
+          <button style={{ fontSize: "2rem", padding: "20px" }} onClick={() => setOperator("+")}>+</button>
+          <button style={{ fontSize: "2rem", padding: "20px" }} onClick={() => setOperator("x")}>×</button>
+          <button style={{ fontSize: "2rem", padding: "20px" }} onClick={() => setOperator("/")}>÷</button>
+        </div>
+
+        <button 
+          style={{ fontSize: "2rem", padding: "20px", width: "280px", marginTop: "8px" }} 
+          onClick={() => { operate(operator) }}
+        >
+          =
+        </button>
+      </div>
     </div>
-
-    </>
   )
 }
 
