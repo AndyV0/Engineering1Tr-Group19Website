@@ -15,6 +15,7 @@ function App() {
 
   // --- Physics Functions ---
   const { sceneRef, spawnBall } = usePhysics();
+  const randomColor = "#000000".replace(/0/g,function(){return (~~(Math.random()*16)).toString(16);});
 
   // --- Calculator Functions ---
   let firstNumb = (number) => {
@@ -31,11 +32,26 @@ function App() {
   }
 
   let operate = (operator) => {
+    let calcResult = 0 // Store result in this var for ball spawning
     if (!isNaN(number1) && !isNaN(number2) && operator == "+"){
+      calcResult = number1 + number2
       setResult(number1 + number2)
     }
     else if (!isNaN(number1) && !isNaN(number2) && operator == "x"){
+      calcResult = number1 * number2
       setResult(number1 * number2)
+    }
+    else if (!isNaN(number1) && !isNaN(number2) && operator == "/"){
+      calcResult = Math.round(number1 / number2 * 1000) / 1000 // Round for division
+      setResult(calcResult) // I realized i could just put this in here
+    }
+
+    // Spawns balls equal to the result of the calculation
+    calcResult = Math.max(0, Math.floor(calcResult)); // Gets the floor or 0
+    if (calcResult > 0){
+      for (let i = 0; i < calcResult; i++){
+        spawnBall(randomColor)
+      }
     }
   }
 
@@ -59,8 +75,8 @@ function App() {
         type="button"
         className="counter"
         style={{ 
-          padding: "4px 8px", 
-          fontSize: "12px", 
+          padding: "8px 12px", 
+          fontSize: "16px", 
           position: 'relative', 
           zIndex: 10000 
         }}

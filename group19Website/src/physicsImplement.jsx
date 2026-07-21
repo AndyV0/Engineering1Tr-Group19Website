@@ -6,14 +6,14 @@ export function usePhysics() {
   const sceneRef = useRef(null);
   const engineRef = useRef(null);
 
-  // Function to spawn a red ball
-  const spawnBall = () => {
+  // Function to spawn a ball (default is red)
+  const spawnBall = (color = '#ff0000') => { // color can be adjusted
     if (!engineRef.current) return; 
     
     // Spawns just above the screen, drops down
-    const newBall = Matter.Bodies.circle(window.innerWidth / 2, -100, 35, {
+    const newBall = Matter.Bodies.circle(window.innerWidth / 2, -100, 30, {
       restitution: 1.2, // Bounce Level
-      render: { fillStyle: '#ff0000' }
+      render: { fillStyle: color }
     });
     
     Matter.Composite.add(engineRef.current.world, newBall);
