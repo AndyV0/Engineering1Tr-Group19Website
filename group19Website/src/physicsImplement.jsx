@@ -19,6 +19,13 @@ export function usePhysics() {
     Matter.Composite.add(engineRef.current.world, newBall);
   };
 
+  const clearBalls = () => {
+    if (!engineRef.current) return;
+
+    // Keep the static boundary walls in the physics world.
+    Matter.Composite.clear(engineRef.current.world, true);
+  };
+
   // Standard useEffect code
   useEffect(() => {
     const Engine = Matter.Engine,
@@ -63,5 +70,5 @@ export function usePhysics() {
     };
   }, []);
 
-  return { sceneRef, spawnBall };
+  return { sceneRef, spawnBall, clearBalls };
 }

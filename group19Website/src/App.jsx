@@ -14,7 +14,7 @@ function App() {
   const [result, setResult] = useState(NaN)
 
   // --- Physics Functions ---
-  const { sceneRef, spawnBall } = usePhysics();
+  const { sceneRef, spawnBall, clearBalls } = usePhysics();
   const randomColor = "#000000".replace(/0/g,function(){return (~~(Math.random()*16)).toString(16);});
 
   // --- Calculator Functions ---
@@ -86,6 +86,15 @@ function App() {
         }}
       >
         Count is {count}
+      </button>
+
+      <button
+        type="button"
+        className="counter"
+        style={{ padding: "8px 12px", fontSize: "16px", position: 'relative', zIndex: 10000 }}
+        onClick={clearBalls}
+      >
+        Clear Balls
       </button>
 
       <section id="spacer"></section>
