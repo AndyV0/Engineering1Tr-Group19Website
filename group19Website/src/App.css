@@ -1,3 +1,50 @@
+.cbum-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url('/cbum.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.cbum-button {
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
+  z-index: 10001;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.cbum-button:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.no-cbum-cover {
+  position: relative;
+  z-index: 10002;
+}
+
+.counter.no-cbum-cover {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #d3d3d3;
+}
+
+.calculator-wrapper.no-cbum-cover {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;

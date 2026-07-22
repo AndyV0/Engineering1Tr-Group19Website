@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { usePhysics } from './physicsImplement.jsx'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import cbumImg from './assets/cbum.webp'
 import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [showCbum, setShowCbum] = useState(false)
   // --- Calculator Variables ---
   const [number1, setNumber1] = useState(NaN)
   const [number2, setNumber2] = useState(NaN)
@@ -58,6 +59,22 @@ function App() {
   // --- Main thing ---
   return (
     <div style={{ width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      {showCbum && (
+        <div
+          className="cbum-background"
+          style={{ backgroundImage: `url(${cbumImg})` }}
+          aria-hidden="true"
+        />
+      )}
+
+      <button
+        type="button"
+        className="cbum-button"
+        onClick={() => setShowCbum((isVisible) => !isVisible)}
+      >
+        cbum
+      </button>
+
       {/* Invisible Canvas Overlay*/}
       <div 
         ref={sceneRef} 
@@ -73,7 +90,7 @@ function App() {
       />
       <button
         type="button"
-        className="counter"
+        className="counter no-cbum-cover"
         style={{ 
           padding: "8px 12px", 
           fontSize: "16px", 
@@ -90,7 +107,7 @@ function App() {
 
       <button
         type="button"
-        className="counter"
+        className="counter no-cbum-cover"
         style={{ padding: "8px 12px", fontSize: "16px", position: 'relative', zIndex: 10000 }}
         onClick={clearBalls}
       >
@@ -101,7 +118,7 @@ function App() {
 
       {/* Calculator Section */}
       <div 
-        className="calculator-wrapper" 
+        className="calculator-wrapper no-cbum-cover" 
         style={{ 
           width: '320px', 
           margin: '40px auto 0 auto', 
